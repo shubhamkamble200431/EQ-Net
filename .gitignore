@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+runs/
+outputs/
+data/
+results/
+*.pt
+*.pth
+*.pkl
+*.npz
+*.parquet
+*.safetensors
+baselines/delta/*/ckpt_s*/
+baselines/delta/*/results/
+baselines/delta/*/data/
+baselines/delta/*/model/
+baselines/delta/*/llada_local/
