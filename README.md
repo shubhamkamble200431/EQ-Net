@@ -75,7 +75,7 @@ Writes predictions and BLEU-1 to BLEU-4, ROUGE-1 and error rate to `<run-dir>/ge
 | flag | meaning |
 |---|---|
 | `--split {val,test}` | split to decode |
-| `--input {eeg,gaussian,pink,emg}` | replace the recording with synthetic noise of the same length and scale |
+| `--input {eeg,gaussian,emg}` | replace the recording with synthetic noise of the same length and scale |
 | `--teacher-forcing` | score argmax predictions given the reference prefix |
 | `--min-length-ratio` | override the minimum output length ratio from the config |
 
