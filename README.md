@@ -1,4 +1,4 @@
-# EQ-Net
+# Querying the Right Electrodes for Noise-Aware EEG-to-Text Decoding
 
 Code for EQ-Net, an EEG-to-text model that reads a recording with learned electrode queries and decodes it with a QLoRA-adapted BART, together with the baselines it is compared against.
 
