@@ -90,8 +90,8 @@ class EEG2Text(nn.Module):
         sfreq = self.cfg["sfreq"]
         if self.cfg.get("push_noise", "gaussian") != "mix":
             return apply_input(eeg, "gaussian", sfreq, lengths)
-        kinds = torch.stack([apply_input(eeg, k, sfreq, lengths) for k in ("gaussian", "pink", "emg")])
-        pick = torch.randint(0, 3, (eeg.shape[0],), device=eeg.device)
+        kinds = torch.stack([apply_input(eeg, k, sfreq, lengths) for k in ("gaussian", "emg")])
+        pick = torch.randint(0, 2, (eeg.shape[0],), device=eeg.device)
         return kinds[pick, torch.arange(eeg.shape[0], device=eeg.device)]
 
     def forward(self, eeg, input_ids, attn_mask, labels, lengths=None):

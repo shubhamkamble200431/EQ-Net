@@ -87,7 +87,7 @@ def main():
     ap.add_argument("--run-dir", required=True)
     ap.add_argument("--data-dir", default=None)
     ap.add_argument("--split", choices=["val", "test"], default="test")
-    ap.add_argument("--input", choices=["eeg", "gaussian", "pink", "emg"], default="eeg")
+    ap.add_argument("--input", choices=["eeg", "gaussian", "emg"], default="eeg")
     ap.add_argument("--teacher-forcing", action="store_true")
     ap.add_argument("--min-length-ratio", type=float, default=None)
     ap.add_argument("--out", default=None)

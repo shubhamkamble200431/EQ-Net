@@ -22,9 +22,6 @@ def make_noise(eeg, kind, sfreq, generator=None):
     freqs = torch.fft.rfftfreq(T, d=1.0 / sfreq)
     if kind == "gaussian":
         x = rnd(B, C, T)
-    elif kind == "pink":
-        gain = 1.0 / torch.sqrt(freqs.clamp(min=freqs[1] if T > 1 else 1.0))
-        x = _shape_spectrum(rnd(B, C, T), gain)
     elif kind == "emg":
         nyquist = sfreq / 2.0
         gain = ((freqs >= 0.08 * nyquist) & (freqs <= 0.6 * nyquist)).float()

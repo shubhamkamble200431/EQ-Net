@@ -168,9 +168,9 @@ def predict(seed, rundir, outroot, dev, limit=None, kind=None):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, default=43); ap.add_argument("--pre-epochs", type=int, default=20)
     ap.add_argument("--epochs", type=int, default=40); ap.add_argument("--stage", default="all"); ap.add_argument("--dataset", default="zuco"); ap.add_argument("--out", default="outputs/multiview"); ap.add_argument("--level", default="sentence")
-    ap.add_argument("--noise", action="store_true", help="also decode gaussian / pink / emg inputs"); a = ap.parse_args()
+    ap.add_argument("--noise", action="store_true", help="also decode gaussian / emg inputs"); a = ap.parse_args()
     configure(a.dataset, a.level)
     rd = f"{a.out}/{tag(a.seed)}"; os.makedirs(rd, exist_ok=True); dev = torch.device("cuda")
     pretrain(a.seed, rd, a.pre_epochs, dev); finetune(a.seed, rd, a.epochs, dev)
-    for k in (("gaussian", "pink", "emg") if a.noise else ()): predict(a.seed, rd, f"{rd}/test", dev, kind=k)
+    for k in (("gaussian", "emg") if a.noise else ()): predict(a.seed, rd, f"{rd}/test", dev, kind=k)
     predict(a.seed, rd, f"{rd}/test", dev)

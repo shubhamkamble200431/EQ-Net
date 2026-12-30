@@ -61,7 +61,7 @@ def main():
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--epochs", type=int, default=None)
     ap.add_argument("--batch-size", type=int, default=None)
-    ap.add_argument("--train-input", choices=["eeg", "gaussian", "pink", "emg"], default="eeg")
+    ap.add_argument("--train-input", choices=["eeg", "gaussian", "emg"], default="eeg")
     ap.add_argument("--max-steps", type=int, default=None)
     args = ap.parse_args()
 

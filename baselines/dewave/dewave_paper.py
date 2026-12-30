@@ -201,5 +201,5 @@ if __name__ == "__main__":
     rd = f"{a.out}/{tag(a.dataset, a.level, a.seed)}{a.tag_suffix}"; os.makedirs(rd, exist_ok=True)
     if a.stage in ("train", "all"): train(a.dataset, a.level, a.seed, rd, a.batch_size, a.ssl_epochs, a.epochs1, a.epochs2, dev)
     if a.stage in ("predict", "all"):
-        for k in (("gaussian", "pink", "emg") if a.noise else ()): predict(a.dataset, a.level, a.seed, rd, f"{rd}/test", dev, kind=k, limit=a.limit)
+        for k in (("gaussian", "emg") if a.noise else ()): predict(a.dataset, a.level, a.seed, rd, f"{rd}/test", dev, kind=k, limit=a.limit)
         predict(a.dataset, a.level, a.seed, rd, f"{rd}/test", dev, limit=a.limit)
